@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Editor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Character editor</h1>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Game</a>
+        <a href="editor.html" aria-current="page">Character editor</a>
+      </nav>
+    </header>
+    <main>
+      <p>Draw on the 12 by 20 grid. Characters are saved in this browser.</p>
+
+      <fieldset>
+        <legend>Character library</legend>
+        <div class="character-toolbar">
+          <label for="character-list">Saved characters:</label>
+          <select id="character-list"></select>
+          <button id="new-character" type="button">New character</button>
+          <button id="delete-character" type="button">Delete selected</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Character name</legend>
+        <div class="name-toolbar">
+          <label for="character-name">Name:</label>
+          <input id="character-name" type="text" maxlength="40" required />
+          <button id="random-name" type="button">Generate random name</button>
+        </div>
+      </fieldset>
+
+      <details class="image-import">
+        <summary>Import pixels from an image</summary>
+        <fieldset>
+          <legend>Image and crop</legend>
+          <label for="image-file">Choose an image:</label>
+          <input id="image-file" type="file" accept="image/*" />
+          <p id="image-help">
+            Zoom and scroll to work with large images. Drag the preview or enter the crop's left
+            and top source-pixel coordinates.
+          </p>
+          <fieldset>
+            <legend>Selection mode</legend>
+            <label>
+              <input id="exact-mode" type="radio" name="image-mode" value="exact" checked />
+              Actual pixels (12 by 20 maximum; small images get transparent padding)
+            </label>
+            <br />
+            <label>
+              <input id="scaled-mode" type="radio" name="image-mode" value="scaled" />
+              Scale same-shape region to sprite (resample to 12 by 20)
+            </label>
+            <p id="scaled-mode-help">
+              In scaled mode, change the selection width to scale the 12:20 crop up or down.
+              Pixels are blended when resized.
+            </p>
+          </fieldset>
+          <label for="image-zoom">Preview zoom: <output id="image-zoom-value" for="image-zoom">1×</output></label>
+          <input id="image-zoom" type="range" min="1" max="256" step="1" value="1" disabled />
+          <div id="image-viewport" tabindex="0" role="region" aria-label="Scrollable image preview" hidden>
+            <div id="image-stage" class="image-stage" hidden>
+              <img id="image-preview" alt="Uploaded image. Drag to move the crop selection; drag its lower-right handle to resize in scaled mode." draggable="false" />
+              <div id="image-selection" aria-hidden="true"></div>
+              <div id="image-resize-handle" aria-hidden="true" hidden></div>
+            </div>
+          </div>
+          <fieldset class="crop-fields">
+            <legend>Selection in source pixels</legend>
+            <label for="crop-x">Left (X)</label>
+            <input id="crop-x" type="number" min="0" step="1" value="0" />
+            <label for="crop-y">Top (Y)</label>
+            <input id="crop-y" type="number" min="0" step="1" value="0" />
+            <label for="crop-width">Width</label>
+            <input id="crop-width" type="number" min="1" step="1" value="12" readonly />
+            <label for="crop-height">Height (fixed ratio)</label>
+            <input id="crop-height" type="number" min="1" step="1" value="20" readonly />
+            <button id="import-image" type="button" disabled>Import selected region</button>
+            <p id="image-status" role="status">Choose an image to begin.</p>
+          </fieldset>
+        </fieldset>
+      </details>
+
+      <section aria-labelledby="drawing-heading">
+        <h2 id="drawing-heading">Draw pixels</h2>
+        <p id="grid-help">
+          Choose a tool and click or drag on the grid. Select / move lets you drag a rectangular
+          selection. Keyboard: focus the grid, use arrow keys to choose a pixel, then press Enter
+          or Space to use the draw or erase tool. Ctrl+Z (or Command+Z) undoes the last pixel edit.
+        </p>
+        <div class="editor-layout">
+          <canvas
+            id="pixel-grid"
+            width="480"
+            height="800"
+            tabindex="0"
+            aria-label="12 column by 20 row pixel art grid"
+            aria-describedby="grid-help grid-position"
+          >
+            Your browser does not support canvas.
+          </canvas>
+          <fieldset class="editor-controls">
+            <legend>Drawing tools</legend>
+            <label for="paint-color">Paint color:</label>
+            <input id="paint-color" type="color" value="#e65b46" />
+            <button id="tool-draw" type="button" aria-pressed="true">Draw</button>
+            <button id="tool-erase" type="button" aria-pressed="false">Erase</button>
+            <button id="tool-picker" type="button" aria-pressed="false">Pick color</button>
+            <button id="tool-bucket" type="button" aria-pressed="false">Bucket fill</button>
+            <button id="tool-select" type="button" aria-pressed="false">Select / move</button>
+            <button id="clear-grid" type="button">Clear pixels</button>
+            <fieldset>
+              <legend>Transform</legend>
+              <button id="flip-x" type="button">Flip left/right</button>
+              <button id="flip-y" type="button">Flip top/bottom</button>
+              <button id="invert-colors" type="button">Invert colors</button>
+            </fieldset>
+            <button id="undo-pixels" type="button" disabled>Undo</button>
+            <button id="save-character" type="button">Save character</button>
+            <p id="grid-position" aria-live="polite">Selected pixel: row 1, column 1.</p>
+            <p id="save-status" role="status">Saved</p>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+    <script src="character-store.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

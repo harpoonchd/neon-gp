@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Side Scroller</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Side Scroller</h1>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Game</a>
+        <a href="editor.html">Character editor</a>
+      </nav>
+    </header>
+    <main>
+      <section aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Controls</h2>
+        <p id="movement-help">Use the left and right arrow keys to move. Press space to jump.</p>
+        <fieldset>
+          <legend>Character</legend>
+          <label for="character-select">Choose a saved character:</label>
+          <select id="character-select"></select>
+        </fieldset>
+        <details open>
+          <summary>Debug options</summary>
+          <label for="speed">Movement speed: <output id="speed-value" for="speed">300 px/s</output></label>
+          <input id="speed" type="range" min="0" max="2000" step="100" value="300" />
+          <label for="show-landmarks">
+            <input id="show-landmarks" type="checkbox" checked />
+            Show landmark numbers
+          </label>
+        </details>
+      </section>
+      <section aria-label="Game">
+        <canvas id="game" width="800" height="400" tabindex="0" aria-describedby="movement-help" aria-label="Side-scrolling game area. Focus here to use the arrow keys and space bar.">
+          Your browser does not support canvas.
+        </canvas>
+      </section>
+    </main>
+    <script src="character-store.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
