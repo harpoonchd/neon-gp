@@ -27,9 +27,19 @@
           <summary>Debug options</summary>
           <label for="speed">Movement speed: <output id="speed-value" for="speed">300 px/s</output></label>
           <input id="speed" type="range" min="0" max="2000" step="100" value="300" />
-          <label for="show-landmarks">
-            <input id="show-landmarks" type="checkbox" checked />
-            Show landmark numbers
+          <label for="gravity">Gravity: <output id="gravity-value" for="gravity">1000 px/s²</output></label>
+          <input id="gravity" type="range" min="0" max="3000" step="50" value="1000" />
+          <label for="jump">Jump strength: <output id="jump-value" for="jump">420 px/s</output></label>
+          <input id="jump" type="range" min="0" max="1000" step="20" value="420" />
+          <label for="friction">Friction: <output id="friction-value" for="friction">1800 px/s²</output></label>
+          <input id="friction" type="range" min="0" max="4000" step="100" value="1800" />
+          <label for="show-horizontal-landmarks">
+            <input id="show-horizontal-landmarks" type="checkbox" checked />
+            Show horizontal landmark numbers
+          </label>
+          <label for="show-vertical-landmarks">
+            <input id="show-vertical-landmarks" type="checkbox" checked />
+            Show vertical landmark numbers
           </label>
         </details>
       </section>

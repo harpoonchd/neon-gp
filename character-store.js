@@ -122,7 +122,7 @@
   function makeDefaultCharacter() {
     return {
       id: "pixel-pal",
-      name: "Pixapool",
+      name: "Pixaboo",
       pixels: pixelsFrom(defaultRows, defaultPalette),
     };
   }
@@ -133,18 +133,18 @@
 
   function migrateDefaultCharacter(characters) {
     const version = localStorage.getItem(DEFAULT_VERSION_KEY);
-    if (version === "6") return;
+    if (version === "7") return;
     const defaultCharacter = makeDefaultCharacter();
     const index = characters.findIndex((character) => character.id === defaultCharacter.id);
     if (index === -1) {
       characters.unshift(defaultCharacter);
-    } else if (version === "5") {
+    } else if (version === "5" || version === "6") {
       characters[index].name = defaultCharacter.name;
     } else {
       characters[index] = defaultCharacter;
     }
     saveCharacters(characters);
-    localStorage.setItem(DEFAULT_VERSION_KEY, "6");
+    localStorage.setItem(DEFAULT_VERSION_KEY, "7");
   }
 
   function isValidCharacter(character) {
